@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BukuToko — Kelola Bengkel, Lebih Mudah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20261223-1">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+<div class="brand-box">
+<img class="brand-logo-img" src="{{ url_for('static', filename='images/logo-bejo.png') }}" alt="Logo Bejo Nolimit"> <div class="brand-title"><span class="white-italic">Buku</span><span class="orange-italic">Toko</span></div>
+                <p class="brand-subtitle">Kelola Bengkel, Lebih Mudah</p>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigasi utama">
+                <button class="nav-item active" data-page="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11h3v10h6v-7h2v7h6V11h3z"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="pemasukan">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2H8v-2h6v-2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5h2v2h3v2h-6v2h5a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2z"/></svg>
+                    <span>Pemasukan</span>
+                </button>
+                <button class="nav-item" data-page="pengeluaran">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 7H5a2 2 0 0 1 0-4h14v2H5a.5.5 0 0 0 0 1h16v15H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h16zm-3 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                    <span>Pengeluaran</span>
+                </button>
+                <button class="nav-item" data-page="utang">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4zm8 0c-.5 0-1 .03-1.5.1 1.5 1 2.5 2.3 2.5 3.9v3h6v-3c0-2.3-3.7-4-7-4z"/></svg>
+                    <span>Utang Pelanggan</span>
+                </button>
+                <button class="nav-item" data-page="pengingat">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-6-6.92V3a1 1 0 0 0-2 0v1.08A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+                    <span>Pengingat Pelanggan</span>
+                </button>
+                <button class="nav-item stock-nav" data-page="stock">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 10 5.5v9L12 22 2 16.5v-9L12 2zm0 2.3L6 7.6l6 3.3 6-3.3-6-3.3zM4 9.3v6l7 3.8v-6L4 9.3zm9 9.8 7-3.8v-6l-7 3.8v6z"/></svg>
+                    <span>Stock &amp;<br>Daftar Belanja</span>
+                </button>
+                <button class="nav-item" data-page="pengaturan">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 3a7.3 7.3 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 1.7 1l.4 3h4l.4-3a7.3 7.3 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+                    <span>Pengaturan Toko</span>
+                </button>
+            </nav>
+            <div class="sidebar-bottom-art" aria-hidden="true"></div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <label class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="search" id="globalSearchInput" placeholder="Cari transaksi, pelanggan, atau barang..." aria-label="Cari transaksi, pelanggan, atau barang">
+                    <span class="shortcut-badge">Ctrl + K</span>
+                </label>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <div class="avatar-circle" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" width="40" height="40"><circle cx="32" cy="32" r="32" fill="#7c98b6"/><path d="M14 58c0-13 36-13 36 0" fill="#f97316"/><path d="m25 46 7 8 7-8" fill="#1e293b"/><rect x="27" y="38" width="10" height="10" rx="4" fill="#f5c29b"/><circle cx="32" cy="27" r="12" fill="#fbd1b0"/><path d="M20 25c0-11 24-11 24 0 0-5-5-8-12-8s-12 3-12 8z" fill="#111827"/><circle cx="28" cy="27" r="1.5" fill="#111827"/><circle cx="36" cy="27" r="1.5" fill="#111827"/><path d="M29 33q3 2 6 0" fill="none" stroke="#9a3412" stroke-width="1.5"/></svg>
+                        </div>
+                        <div class="user-info"><span class="user-name">Bejo</span><span class="user-role">Pemilik Bengkel</span></div>
+                        <svg class="profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area" id="page-dashboard">
+                <section class="hero-banner">
+                    <div class="hero-left">
+                        <h1>Selamat Datang di</h1>
+                        <div class="hero-brand"><span class="white-italic">Buku</span><span class="orange-italic">Toko</span></div>
+                        <p>Manajemen Bengkel Motor, lebih mudah dan terorganisir!</p>
+                    </div>
+                    <div class="hero-decor-stripes" aria-hidden="true"><div class="h-stripe blue"></div><div class="h-stripe orange"></div></div>
+                </section>
+
+                <section class="kpi-grid" aria-label="Ringkasan hari ini">
+                    <article class="kpi-card card-blue" onclick="switchPage('pemasukan')">
+                        <div class="kpi-icon-circle bg-blue-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M3 17h3v4H3zm5-5h3v9H8zm5-5h3v14h-3zm5-5h3v19h-3zM2 14l6-6 4 3 7-7 2 2-9 9-4-3-4 4z"/></svg></div>
+                        <div class="kpi-content"><span class="kpi-label">Pemasukan Hari Ini</span><h2 class="kpi-value" id="kpiPemasukan">Rp 0</h2><span class="kpi-trend" id="kpiPemasukanTrend">-</span></div>
+                        <svg class="kpi-wave" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55Q35 45 65 48T130 30T200 15V60H0Z" fill="rgba(37,99,235,.35)"/><path d="M0 55Q35 45 65 48T130 30T200 15" fill="none" stroke="#3b82f6" stroke-width="2.5"/></svg>
+                        <span class="kpi-arrow-btn" aria-hidden="true">›</span>
+                    </article>
+                    <article class="kpi-card card-orange" onclick="switchPage('pengeluaran')">
+                        <div class="kpi-icon-circle bg-orange-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M21 7H5a2 2 0 0 1 0-4h14v2H5a.5.5 0 0 0 0 1h16v15H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h16zm-3 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+                        <div class="kpi-content"><span class="kpi-label">Pengeluaran Hari Ini</span><h2 class="kpi-value" id="kpiPengeluaran">Rp 0</h2><span class="kpi-trend" id="kpiPengeluaranTrend">-</span></div>
+                        <svg class="kpi-wave" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58Q45 52 85 38T145 42T200 25V60H0Z" fill="rgba(245,158,11,.32)"/><path d="M0 58Q45 52 85 38T145 42T200 25" fill="none" stroke="#f59e0b" stroke-width="2.5"/></svg>
+                        <span class="kpi-arrow-btn" aria-hidden="true">›</span>
+                    </article>
+                    <article class="kpi-card card-purple" onclick="switchPage('utang')">
+                        <div class="kpi-icon-circle bg-purple-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="m12 21-1.4-1.3C5.4 15 2 11.9 2 8.1A5.1 5.1 0 0 1 7.2 3a5.7 5.7 0 0 1 4.8 2.6A5.7 5.7 0 0 1 16.8 3 5.1 5.1 0 0 1 22 8.1c0 3.8-3.4 6.9-8.6 11.6z"/></svg></div>
+                        <div class="kpi-content"><span class="kpi-label">Total Utang Belum Lunas</span><h2 class="kpi-value" id="kpiUtang">Rp 0</h2></div>
+                        <svg class="kpi-wave" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58Q50 55 95 35T155 32T200 18V60H0Z" fill="rgba(147,51,234,.35)"/><path d="M0 58Q50 55 95 35T155 32T200 18" fill="none" stroke="#a855f7" stroke-width="2.5"/></svg>
+                        <span class="kpi-arrow-btn" aria-hidden="true">›</span>
+                    </article>
+                    <article class="kpi-card card-green" onclick="switchPage('stock')">
+                        <div class="kpi-icon-circle bg-green-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4a2 2 0 0 0 1.8 3h12v-2H7.4a.3.3 0 0 1-.3-.3l.1-.2.9-1.5h7.4a2 2 0 0 0 1.8-1l3.6-6.5A1 1 0 0 0 20 4H5.2l-.9-2zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+                        <div class="kpi-content"><span class="kpi-label">Barang yang Perlu Dibeli</span><h2 class="kpi-value" id="kpiBelanja">0 Item</h2></div>
+                        <svg class="kpi-wave" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58Q45 52 85 38T145 42T200 18V60H0Z" fill="rgba(16,185,129,.3)"/><path d="M0 58Q45 52 85 38T145 42T200 18" fill="none" stroke="#10b981" stroke-width="2.5"/></svg>
+                        <span class="kpi-arrow-btn" aria-hidden="true">›</span>
+                    </article>
+                </section>
+
+                <section class="financial-summary panel-card" aria-labelledby="financialSummaryTitle">
+                    <div class="financial-summary-header">
+                        <div>
+                            <h2 id="financialSummaryTitle">Ringkasan Keuangan</h2>
+                            <p id="financialSummaryRange" aria-live="polite">Memuat periode...</p>
+                        </div>
+                        <div class="financial-period-controls">
+                            <label class="sr-only" for="financialPeriod">Pilih periode ringkasan</label>
+                            <select class="periode-select" id="financialPeriod">
+                                <option value="today">Hari Ini</option>
+                                <option value="yesterday">Kemarin</option>
+                                <option value="this_month">Bulan Ini</option>
+                                <option value="last_month">Bulan Kemarin</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                            <div class="financial-custom-dates hidden" id="financialCustomDates">
+                                <label><span>Mulai</span><input id="financialStartDate" type="date"></label>
+                                <label><span>Sampai</span><input id="financialEndDate" type="date"></label>
+                                <button class="btn-primary" id="applyFinancialDates" type="button">Terapkan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="financial-summary-feedback" id="financialSummaryFeedback" role="status" aria-live="polite"></p>
+                    <div class="financial-summary-grid">
+                        <article class="financial-summary-item income-total">
+                            <span>Total Pemasukan</span><strong id="financialIncome">Rp 0</strong>
+                        </article>
+                        <article class="financial-summary-item expense-total">
+                            <span>Total Pengeluaran</span><strong id="financialExpense">Rp 0</strong>
+                        </article>
+                        <article class="financial-summary-item balance-total">
+                            <span>Selisih (Pemasukan - Pengeluaran)</span><strong id="financialBalance">Rp 0</strong>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="bottom-grid">
+                    <article class="panel-card chart-panel">
+                        <div class="panel-header">
+                            <div class="panel-title"><svg class="panel-icon chart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h5v8H3zm6-6h5v14H9zm6-5h5v19h-5z"/></svg><h3>Ringkasan Penjualan</h3></div>
+                            <select class="periode-select" id="periodeSelect" aria-label="Periode grafik"><option>7 Hari Terakhir</option><option>30 Hari Terakhir</option></select>
+                        </div>
+                        <div class="chart-legend"><span class="legend-item"><i class="dot blue"></i>Pemasukan</span><span class="legend-item"><i class="dot orange"></i>Pengeluaran</span></div>
+                        <div class="chart-container"><canvas id="salesChart" width="520" height="190" aria-label="Grafik pemasukan dan pengeluaran"></canvas></div>
+                    </article>
+                    <article class="panel-card transactions-panel">
+                        <div class="panel-header">
+                            <div class="panel-title"><svg class="panel-icon list-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8 17H6v-2h2zm0-4H6v-2h2zm0-4H6V7h2zm10 8h-8v-2h8zm0-4h-8v-2h8zm0-4h-8V7h8z"/></svg><h3>Transaksi Terbaru</h3></div>
+                            <button class="link-btn" type="button" onclick="switchPage('transaksi')">Lihat Semua <span aria-hidden="true">→</span></button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="trx-table recent-table">
+                                <thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th class="text-right">Jumlah</th><th>Aksi</th></tr></thead>
+                                <tbody id="recentTrxBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+            </main>
+
+            <main class="content-area income-page hidden" id="page-pemasukan">
+                <header class="income-hero">
+                    <nav class="income-breadcrumb" aria-label="Breadcrumb">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5h-2V20h-5v-5h-4v5H5v-8.5z"/></svg>
+                        <span class="breadcrumb-chevron">›</span>
+                        <span class="current-crumb">Pemasukan</span>
+                    </nav>
+                    <div class="income-page-heading">
+                        <span class="income-heading-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v4H6.5A2.5 2.5 0 0 1 4 4.5v13A2.5 2.5 0 0 0 6.5 20H20V8H6.5A2.5 2.5 0 0 1 4 5.5ZM20 10v7h-5a3.5 3.5 0 0 1 0-7zm-5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+                        </span>
+                        <div>
+                            <h1>Tambah Pemasukan</h1>
+                            <p>Catat pemasukan dari transaksi di bengkel Anda dengan mudah dan cepat.</p>
+                        </div>
+                    </div>
+                </header>
+
+                <form class="income-layout" id="incomeForm">
+                    <div class="income-main-column">
+                        <section class="income-panel income-type-panel" aria-labelledby="incomeTypeTitle">
+                            <div class="income-section-heading">
+                                <span class="income-step">1</span>
+                                <div><h2 id="incomeTypeTitle">Jenis Pemasukan</h2><p>Pilih jenis pemasukan yang sesuai dengan transaksi.</p></div>
+                            </div>
+                            <div class="income-type-options" role="radiogroup" aria-labelledby="incomeTypeTitle">
+                                <button class="income-type-option is-selected" type="button" role="radio" aria-checked="true" data-income-type="barang">
+                                    <span class="income-radio"></span>
+                                    <svg class="type-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h14l-2 9H8L6 2H2v2h2l2.4 11.2A2 2 0 0 0 8.3 17H19v-2H8.3l-.2-1h11.3a2 2 0 0 0 2-1.6l2-9A1 1 0 0 0 22.4 2H6.4zM9 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                                    <strong>Penjualan Barang</strong>
+                                    <span>Transaksi penjualan barang tanpa jasa servis.</span>
+                                </button>
+                                <button class="income-type-option" type="button" role="radio" aria-checked="false" data-income-type="jasa">
+                                    <span class="income-radio"></span>
+                                    <svg class="type-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22.7 19.3-7.1-7.1a6 6 0 0 1-7.8-7.8l3.4 3.4 2.8-2.8-3.4-3.4a6 6 0 0 1 7.8 7.8l7.1 7.1a2 2 0 0 1-2.8 2.8ZM2 20.6 12.6 10l1.4 1.4L3.4 22A1 1 0 0 1 2 20.6Zm2.8-3.4 1.4 1.4-1.4 1.4-1.4-1.4z"/></svg>
+                                    <strong>Jasa Servis</strong>
+                                    <span>Transaksi jasa perbaikan motor tanpa pembelian barang.</span>
+                                </button>
+                                <button class="income-type-option" type="button" role="radio" aria-checked="false" data-income-type="gabungan">
+                                    <span class="income-radio"></span>
+                                    <svg class="type-icon type-icon-combo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h14l-2 9H8L6 2H2v2h2l2.4 11.2A2 2 0 0 0 8.3 17H19v-2H8.3l-.2-1h11.3a2 2 0 0 0 2-1.6l2-9A1 1 0 0 0 22.4 2H6.4zM9 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                                    <svg class="type-icon type-icon-combo" viewBox="0 0 24 24" aria-hidden="true"><path d="m22.7 19.3-7.1-7.1a6 6 0 0 1-7.8-7.8l3.4 3.4 2.8-2.8-3.4-3.4a6 6 0 0 1 7.8 7.8l7.1 7.1a2 2 0 0 1-2.8 2.8Z"/></svg>
+                                    <strong>Barang + Jasa</strong>
+                                    <span>Transaksi pembelian barang sekaligus jasa servis.</span>
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="income-panel income-details-panel" aria-labelledby="incomeDetailsTitle">
+                            <div class="income-section-heading">
+                                <span class="income-step">2</span>
+                                <div><h2 id="incomeDetailsTitle">Detail Transaksi</h2><p>Isi detail transaksi sesuai dengan jenis pemasukan yang dipilih.</p></div>
+                            </div>
+                            <div class="income-customer-grid">
+                                <div class="income-field">
+                                    <label for="incomeCustomer">Nama Pelanggan</label>
+                                    <div class="income-input-with-icon">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+                                        <input id="incomeCustomer" name="customer" type="text" placeholder="Masukkan nama pelanggan..." autocomplete="name" required>
+                                        <span class="input-chevron" aria-hidden="true">⌄</span>
+                                    </div>
+                                </div>
+                                <div class="income-field">
+                                    <label for="incomeDate">Tanggal Transaksi</label>
+                                    <input id="incomeDate" name="tanggal" type="date" required>
+                                </div>
+                                <div class="income-field">
+                                    <label for="incomeWhatsapp">Nomor WhatsApp <span>(opsional)</span></label>
+                                    <input id="incomeWhatsapp" name="nomor_whatsapp" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" maxlength="25">
+                                </div>
+                            </div>
+                            <section class="income-items-section" id="incomeProductsSection">
+                                <div class="income-subsection-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2zm2-6-2 2v1h-2v-2l2-2a1 1 0 1 0-1.7-.7H9.2a3 3 0 1 1 5.8 1.7Z"/></svg><strong>Barang yang Dibeli</strong></div>
+                                <div class="income-product-table">
+                                    <div class="income-product-head"><span>Nama Barang</span><span>Jumlah</span><span>Harga Satuan</span><span>Subtotal</span><span></span></div>
+                                    <div id="incomeProductRows"></div>
+                                </div>
+                                <button class="income-add-item" type="button" id="addIncomeItem"><span>＋</span> Tambah Barang</button>
+                            </section>
+                            <section class="income-service-section" id="incomeServicesSection">
+                                <div class="income-service-row">
+                                    <div class="income-field">
+                                        <label for="incomeService"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22.7 19.3-7.1-7.1a6 6 0 0 1-7.8-7.8l3.4 3.4 2.8-2.8-3.4-3.4a6 6 0 0 1 7.8 7.8l7.1 7.1a2 2 0 0 1-2.8 2.8Z"/></svg> Jenis Jasa</label>
+                                        <select id="incomeService" name="jasa">
+                                            <option value="">Pilih jenis jasa...</option>
+                                            <option value="Servis ringan">Servis ringan</option>
+                                            <option value="Tune up">Tune up</option>
+                                            <option value="Ganti oli">Ganti oli</option>
+                                            <option value="Ganti kampas rem">Ganti kampas rem</option>
+                                            <option value="Servis CVT">Servis CVT</option>
+                                            <option value="Lainnya">Jasa lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div class="income-field">
+                                        <label for="incomeServiceFee">Biaya Jasa</label>
+                                        <div class="income-currency-field"><span>Rp</span><input id="incomeServiceFee" name="biaya_jasa" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                                    </div>
+                                </div>
+                            </section>
+                        </section>
+                    </div>
+
+                    <aside class="income-panel income-payment-panel" aria-labelledby="incomePaymentTitle">
+                        <div class="income-section-heading">
+                            <span class="income-step">3</span>
+                            <div><h2 id="incomePaymentTitle">Pembayaran</h2><p>Masukkan total tagihan dan uang yang diterima.</p></div>
+                        </div>
+                        <div class="income-payment-fields">
+                            <div class="income-field">
+                                <label for="incomeTotal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zm3 3v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zm4-8v2h8V7zm0 4v2h8v-2zm0 4v2h8v-2z"/></svg>Total Tagihan</label>
+                                <div class="income-currency-field is-readonly"><span>Rp</span><output id="incomeTotal">0</output></div>
+                            </div>
+                            <div class="income-field">
+                                <label for="incomeReceived"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zm2 3v10h14V7zm2 2h3v2H7zm0 4h6v2H7zm8-4h2v2h-2z"/></svg>Uang Diterima</label>
+                                <div class="income-currency-field"><span>Rp</span><input id="incomeReceived" name="diterima" type="number" min="0" step="1000" value="0" inputmode="numeric" required></div>
+                            </div>
+                        </div>
+                        <div class="income-change-card">
+                            <span class="change-icon" aria-hidden="true">↔</span>
+                            <div><strong>Kembalian</strong><small>(Uang diterima - Total tagihan)</small></div>
+                            <output id="incomeChange">Rp 0</output>
+                        </div>
+                        <p class="income-feedback" id="incomeFeedback" role="status" aria-live="polite"></p>
+                        <div class="income-payment-actions">
+                            <button class="income-save-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7zM7 5h8v4H7zm5 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm7-3h-2v-2h2z"/></svg>Simpan Pemasukan</button>
+                            <button class="income-cancel-button" type="button" id="printLatestIncome" disabled><span aria-hidden="true">▣</span>Cetak Struk</button>
+                            <button class="income-cancel-button" type="button" id="cancelIncome"><span aria-hidden="true">↻</span>Batal</button>
+                        </div>
+                    </aside>
+                </form>
+            </main>
+
+            <main class="content-area store-settings-page hidden" id="page-pengaturan">
+                <header class="settings-page-heading">
+                    <div>
+                        <h1>Pengaturan Toko</h1>
+                        <p>Atur informasi toko yang ditampilkan pada struk.</p>
+                    </div>
+                </header>
+                <div class="settings-layout">
+                    <form class="settings-panel" id="storeSettingsForm">
+                        <div class="settings-fields">
+                            <div class="settings-field">
+                                <label for="storeName">Nama Toko</label>
+                                <input id="storeName" name="nama_toko" type="text" maxlength="120" required>
+                            </div>
+                            <div class="settings-field">
+                                <label for="storeAddress">Alamat</label>
+                                <textarea id="storeAddress" name="alamat" rows="3"></textarea>
+                            </div>
+                            <div class="settings-field">
+                                <label for="storePhone">Telepon</label>
+                                <input id="storePhone" name="telepon" type="tel" maxlength="40">
+                            </div>
+                            <div class="settings-field">
+                                <label for="storeClosingMessage">Pesan Penutup</label>
+                                <textarea id="storeClosingMessage" name="pesan_penutup" rows="2"></textarea>
+                            </div>
+                            <div class="settings-field">
+                                <label for="storePaperWidth">Lebar Kertas</label>
+                                <select id="storePaperWidth" name="lebar_kertas">
+                                    <option value="58mm">58 mm</option>
+                                    <option value="80mm">80 mm</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="settings-feedback" id="storeSettingsFeedback" role="status" aria-live="polite"></p>
+                        <div class="settings-actions">
+                            <button class="btn-primary" type="submit">Simpan</button>
+                        </div>
+                    </form>
+                    <section class="settings-preview-panel" aria-labelledby="receiptPreviewTitle">
+                        <div class="settings-panel-heading">
+                            <div>
+                                <h2 id="receiptPreviewTitle">Pratinjau Struk</h2>
+                                <p>Contoh struk, bukan data transaksi.</p>
+                            </div>
+                        </div>
+                        <div class="receipt-preview" id="receiptPreview" aria-live="polite"></div>
+                    </section>
+                </div>
+            </main>
+
+            <main class="content-area reminder-page hidden" id="page-pengingat">
+                <header class="settings-page-heading">
+                    <div>
+                        <h1>Pengingat Pelanggan</h1>
+                        <p>Atur jadwal perkiraan kunjungan dan kirim pesan WhatsApp sesuai kebutuhan servis.</p>
+                    </div>
+                </header>
+                <div class="reminder-layout">
+                    <form class="settings-panel" id="reminderForm">
+                        <div class="settings-panel-heading">
+                            <h2 id="reminderFormTitle">Tambah Pengingat</h2>
+                            <p>Nomor WhatsApp dan tanggal estimasi wajib diisi.</p>
+                        </div>
+                        <div class="settings-fields">
+                            <div class="settings-field">
+                                <label for="reminderCustomer">Nama Pelanggan</label>
+                                <input id="reminderCustomer" name="nama_pelanggan" type="text" maxlength="100" autocomplete="name" required>
+                            </div>
+                            <div class="settings-field">
+                                <label for="reminderWhatsapp">Nomor WhatsApp</label>
+                                <input id="reminderWhatsapp" name="nomor_whatsapp" type="tel" maxlength="25" placeholder="Contoh: 081234567890" autocomplete="tel" required>
+                            </div>
+                            <div class="settings-field">
+                                <label for="reminderDate">Tanggal Estimasi Kunjungan</label>
+                                <input id="reminderDate" name="tanggal_estimasi" type="date" required>
+                            </div>
+                            <div class="settings-field">
+                                <label for="reminderPurpose">Tujuan Pengingat</label>
+                                <select id="reminderPurpose" name="tujuan" required>
+                                    <option value="servis">Servis berkala</option>
+                                    <option value="ganti_oli">Ganti oli</option>
+                                    <option value="ganti_kampas_rem">Ganti kampas rem</option>
+                                    <option value="tune_up">Tune up</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="settings-field">
+                                <label for="reminderDetail">Detail (opsional)</label>
+                                <input id="reminderDetail" name="detail" type="text" maxlength="120" placeholder="Contoh: oli mesin atau servis CVT">
+                            </div>
+                        </div>
+                        <p class="settings-feedback" id="reminderFeedback" role="status" aria-live="polite"></p>
+                        <div class="settings-actions reminder-form-actions">
+                            <button class="btn-secondary hidden" id="cancelReminderEdit" type="button">Batal Ubah</button>
+                            <button class="btn-primary" id="saveReminderButton" type="submit">Tambah Pengingat</button>
+                        </div>
+                    </form>
+                    <section class="settings-preview-panel reminder-list-panel" aria-labelledby="reminderListTitle">
+                        <div class="settings-panel-heading">
+                            <h2 id="reminderListTitle">Daftar Pengingat</h2>
+                            <p>Jadwal tidak mengirim otomatis. Tombol WhatsApp membuka pesan siap kirim untuk ditinjau.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="trx-table reminder-table">
+                                <thead>
+                                    <tr><th>Pelanggan</th><th>Jadwal</th><th>Tujuan</th><th>Aksi</th></tr>
+                                </thead>
+                                <tbody id="reminderRows"></tbody>
+                            </table>
+                        </div>
+                        <p class="settings-feedback" id="reminderListFeedback" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+            </main>
+
+            <main class="content-area sub-page hidden" id="page-sub">
+                <div class="sub-page-header"><h1 id="subPageTitle"></h1><button class="btn-primary" type="button" onclick="openModalTransaksi()">+ Tambah Transaksi</button></div>
+                <div class="panel-card sub-page-panel" id="subPageContent"></div>
+            </main>
+
+            <main class="content-area expense-page hidden" id="page-pengeluaran">
+                <header class="expense-hero">
+                    <nav class="expense-breadcrumb" aria-label="Breadcrumb">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5h-2V20h-5v-5h-4v5H5v-8.5z"/></svg>
+                        <span>/</span>
+                        <span>Pengeluaran</span>
+                    </nav>
+                    <div class="expense-page-heading">
+                        <span class="expense-heading-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v4H6.5A2.5 2.5 0 0 1 4 4.5v13A2.5 2.5 0 0 0 6.5 20H20V8H6.5A2.5 2.5 0 0 1 4 5.5ZM20 10v7h-5a3.5 3.5 0 0 1 0-7zm-5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+                        </span>
+                        <div>
+                            <h1>Tambah Pengeluaran</h1>
+                            <p>Catat setiap pengeluaran bengkel dengan mudah dan cepat.</p>
+                        </div>
+                    </div>
+                </header>
+
+                <form class="expense-card" id="expenseForm">
+                    <div class="expense-card-heading">
+                        <div class="expense-card-title-tab">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5M8 12h8v-2H8zm0 4h8v-2H8zm0 4h5v-2H8z"/></svg>
+                            <h2>Detail Pengeluaran</h2>
+                        </div>
+                    </div>
+                    <div class="expense-form-fields">
+                        <div class="expense-field-row">
+                            <svg class="expense-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3zm13 8H4v10h16zM4 6v2h16V6zM6 12h3v3H6zm5 0h3v3h-3z"/></svg>
+                            <div class="expense-field">
+                                <label for="expenseDate">Tanggal Pengeluaran <span>*</span></label>
+                                <input id="expenseDate" name="tanggal" type="date" required>
+                            </div>
+                        </div>
+                        <div class="expense-field-row">
+                            <svg class="expense-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 13.6-8.9 8.9a2 2 0 0 1-2.8 0L1.5 14.3a2 2 0 0 1 0-2.8l8.9-8.9A2 2 0 0 1 11.8 2h8.1a2 2 0 0 1 2 2v8.1a2 2 0 0 1-.5 1.5ZM17 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+                            <div class="expense-field">
+                                <label for="expenseName">Nama Pengeluaran <span>*</span></label>
+                                <select id="expenseName" name="nama" required>
+                                    <option value="">Pilih Nama Pengeluaran</option>
+                                    <option value="Pembelian Suku Cadang">Pembelian Suku Cadang</option>
+                                    <option value="Gaji Karyawan">Gaji Karyawan</option>
+                                    <option value="Listrik dan Air">Listrik dan Air</option>
+                                    <option value="Sewa Bengkel">Sewa Bengkel</option>
+                                    <option value="Perawatan Bengkel">Perawatan Bengkel</option>
+                                    <option value="Operasional Lainnya">Operasional Lainnya</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="expense-field-row">
+                            <svg class="expense-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v1H3v2h2v2H3v2h2v1a7 7 0 0 0 7 7h2v-2h-2a5 5 0 0 1-5-5v-1h5v-2H7v-2h5v-2H7V9a5 5 0 0 1 5-5h2V2zm5 12a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm-.8 2.5h1.6v1h1v1.5h-2.6v.5h2.6V21h-1v1h-1.6v-1h-1v-1.5h2.6V19h-2.6v-1.5h1z"/></svg>
+                            <div class="expense-field">
+                                <label for="expenseAmount">Jumlah Uang <span>*</span></label>
+                                <div class="expense-currency-field">
+                                    <input id="expenseAmount" name="jumlah" type="number" min="1" step="1" placeholder="Masukkan jumlah uang" inputmode="numeric" required>
+                                    <span>Rp</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="expense-other-field hidden" id="expenseOtherField">
+                            <label for="expenseOtherName">Nama pengeluaran lainnya <span>*</span></label>
+                            <input id="expenseOtherName" type="text" placeholder="Tuliskan nama pengeluaran" maxlength="120">
+                        </div>
+                    </div>
+                    <p class="expense-feedback" id="expenseFeedback" role="status" aria-live="polite"></p>
+                    <div class="expense-actions">
+                        <button class="expense-reset-button" id="resetExpense" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 6.3A8 8 0 0 0 4 12H1l4 4 4-4H6a6 6 0 1 1 1.8 4.3l-1.4 1.4A8 8 0 1 0 17.7 6.3ZM11 7v5l4 2 .8-1.6-2.8-1.4V7z"/></svg>
+                            Reset
+                        </button>
+                        <button class="expense-save-button" type="submit">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7zM7 5h8v4H7zm5 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm7-3h-2v-2h2z"/></svg>
+                            Simpan Pengeluaran
+                        </button>
+                    </div>
+                </form>
+            </main>
+
+            <main class="content-area debt-page hidden" id="page-utang">
+                <header class="debt-hero">
+                    <div class="debt-hero-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48"><path d="M17 25a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm17-2a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM17 28C8.7 28 2 32.2 2 37.5V43h28v-5.5C30 32.2 23.3 28 17 28Zm17-1c-1.6 0-3.1.2-4.5.6 3.4 2.1 5.5 5.2 5.5 8.9V43h11v-5c0-6.1-6-11-12-11Z"/></svg>
+                        <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v4.4l3 1.8-1 1.7-4-2.4V7z"/></svg></span>
+                    </div>
+                    <div class="debt-hero-copy">
+                        <h1>Utang Pelanggan</h1>
+                        <p>Kelola data utang pelanggan dengan mudah dan transparan</p>
+                    </div>
+                </header>
+
+                <section class="debt-summary-grid" aria-label="Ringkasan utang pelanggan">
+                    <article class="debt-summary-card debt-total-card">
+                        <span class="debt-summary-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M16 24a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm17-2a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM16 27C8.3 27 2 30.9 2 35.5V41h27v-5.5C29 30.9 22.7 27 16 27Zm17-1c-1.4 0-2.8.2-4 .5 3.2 2 5 4.8 5 8.5v6h12v-5c0-5.5-6.2-10-13-10Z"/></svg></span>
+                        <div><span class="debt-summary-label">Total Hutang</span><strong id="debtTotal">Rp 0</strong></div>
+                    </article>
+                    <article class="debt-summary-card debt-paid-card">
+                        <span class="debt-summary-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm-3 32-10-10 4.2-4.2 5.8 5.8 15-15L40.2 15z"/></svg></span>
+                        <div><span class="debt-summary-label">Sudah Dicicil</span><strong id="debtPaid">Rp 0</strong></div>
+                    </article>
+                    <article class="debt-summary-card debt-remaining-card">
+                        <span class="debt-summary-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 8a6 6 0 0 1 6-6h31v10H13a4 4 0 0 0 0 8h33v26H13A10 10 0 0 1 3 36V12A4 4 0 0 1 7 8Zm39 18H33a7 7 0 0 0 0 14h13zm-14 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+                        <div><span class="debt-summary-label">Sisa Hutang</span><strong id="debtRemaining">Rp 0</strong></div>
+                    </article>
+                </section>
+
+                <section class="debt-panel" aria-labelledby="debtTableTitle">
+                    <div class="debt-panel-heading">
+                        <div class="debt-panel-title">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm9 1.5V8h4.5M7 12h10v-2H7zm0 4h10v-2H7zm0 4h7v-2H7z"/></svg>
+                            <h2 id="debtTableTitle">Daftar Utang Pelanggan</h2>
+                        </div>
+                        <label class="debt-search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+                            <input id="debtSearchInput" type="search" placeholder="Cari nama pelanggan..." aria-label="Cari nama pelanggan">
+                        </label>
+                    </div>
+                    <p class="debt-feedback" id="debtFeedback" role="status" aria-live="polite"></p>
+                    <div class="debt-table-wrap">
+                        <table class="debt-table">
+                            <thead><tr><th>No</th><th>Nama Pelanggan</th><th>Total Hutang</th><th>Sudah Dicicil</th><th>Sisa Hutang</th><th>Aksi</th></tr></thead>
+                            <tbody id="debtTableBody"></tbody>
+                        </table>
+                    </div>
+                    <footer class="debt-pagination">
+                        <span id="debtRangeLabel">Menampilkan 0 - 0 dari 0 data</span>
+                        <div class="debt-pagination-controls">
+                            <button id="debtPrevious" type="button" aria-label="Halaman sebelumnya">‹</button>
+                            <span id="debtCurrentPage" aria-current="page">1</span>
+                            <button id="debtNext" type="button" aria-label="Halaman berikutnya">›</button>
+                        </div>
+                    </footer>
+                </section>
+            </main>
+
+            <footer class="app-footer">
+                <div class="footer-left"><span class="footer-logo-badge" aria-hidden="true">⚙</span><strong>BukuToko</strong><span>v1.0.0</span><span class="footer-divider">|</span><span>Bejo Nolimit — Manajemen Bengkel</span></div>
+                <div class="online-pill" id="onlineStatus" role="status" aria-live="polite"><span class="online-dot"></span><span class="online-label">Online</span><span class="wifi-icon">◔</span></div>
+            </footer>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="trxModal" role="dialog" aria-modal="true" aria-labelledby="trxModalTitle">
+        <form class="modal-box" id="formTransaksi">
+            <div class="modal-header"><h2 id="trxModalTitle">Tambah Transaksi</h2><button class="close-modal" type="button" onclick="closeModalTransaksi()" aria-label="Tutup">×</button></div>
+            <div class="form-group"><label for="trxTanggal">Tanggal</label><input id="trxTanggal" name="tanggal" type="date" required></div>
+            <div class="form-group"><label for="trxJenis">Jenis Transaksi</label><select id="trxJenis" name="jenis" required><option>Pemasukan</option><option>Pengeluaran</option><option>Utang</option></select></div>
+            <div class="form-group"><label for="trxKeterangan">Keterangan</label><input id="trxKeterangan" name="keterangan" type="text" required></div>
+            <div id="trxIncomeFields" class="hidden">
+                <div class="form-group"><label for="trxNamaPelanggan">Nama Pelanggan</label><input id="trxNamaPelanggan" name="nama_pelanggan" type="text"></div>
+                <div class="form-group"><label for="trxTotalTagihan">Total Tagihan (Rp)</label><input id="trxTotalTagihan" name="total_tagihan" type="number" min="1" step="1"></div>
+            </div>
+            <div class="form-group"><label id="trxJumlahLabel" for="trxJumlah">Jumlah (Rp)</label><input id="trxJumlah" name="jumlah" type="number" min="1" step="1" required></div>
+            <div class="modal-actions"><button class="btn-secondary" type="button" onclick="closeModalTransaksi()">Batal</button><button class="btn-primary" type="submit">Simpan Transaksi</button></div>
+        </form>
+    </div>
+    <div class="modal-backdrop hidden" id="stockModal" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+        <form class="modal-box stock-modal-box" id="stockModalForm" novalidate>
+            <div class="modal-header">
+                <h2 id="stockModalTitle"></h2>
+                <button class="close-modal" id="closeStockModal" type="button" aria-label="Tutup">×</button>
+            </div>
+            <div id="stockModalFields"></div>
+            <p class="stock-modal-feedback" id="stockModalFeedback" role="alert" aria-live="polite"></p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelStockModal" type="button">Batal</button>
+                <button class="btn-primary" id="submitStockModal" type="submit">Simpan</button>
+            </div>
+        </form>
+    </div>
+    <div class="debt-modal-backdrop hidden" id="debtDetailModal" role="dialog" aria-modal="true" aria-labelledby="debtDetailTitle">
+        <section class="debt-detail-modal">
+            <div class="debt-detail-heading">
+                <h2 id="debtDetailTitle">Detail Utang</h2>
+                <button id="closeDebtDetails" type="button" aria-label="Tutup detail">×</button>
+            </div>
+            <dl class="debt-detail-list">
+                <div><dt>Nama Pelanggan</dt><dd id="debtDetailName"></dd></div>
+                <div><dt>Tanggal Utang</dt><dd id="debtDetailDate"></dd></div>
+                <div><dt>Total Hutang</dt><dd id="debtDetailTotal"></dd></div>
+                <div><dt>Sudah Dicicil</dt><dd id="debtDetailPaid"></dd></div>
+                <div><dt>Sisa Hutang</dt><dd id="debtDetailRemaining"></dd></div>
+            </dl>
+            <section aria-labelledby="debtDetailHistoryTitle">
+                <h3 id="debtDetailHistoryTitle">Riwayat Cicilan</h3>
+                <p id="debtDetailHistoryFeedback" role="status" aria-live="polite"></p>
+                <ul id="debtDetailHistory"></ul>
+            </section>
+            <button class="debt-detail-close-button" id="closeDebtDetailsButton" type="button">Tutup</button>
+        </section>
+    </div>
+    <div class="debt-modal-backdrop hidden" id="debtPaymentModal" role="dialog" aria-modal="true" aria-labelledby="debtPaymentTitle">
+        <form class="debt-detail-modal" id="debtPaymentForm">
+            <div class="debt-detail-heading">
+                <h2 id="debtPaymentTitle">Bayar Utang</h2>
+                <button id="closeDebtPayment" type="button" aria-label="Tutup pembayaran">×</button>
+            </div>
+            <input id="debtPaymentTransactionId" type="hidden">
+            <div class="form-group">
+                <label for="debtPaymentAmount">Nominal Cicilan (Rp)</label>
+                <input id="debtPaymentAmount" type="number" min="1" step="1" required>
+            </div>
+            <div class="form-group">
+                <label for="debtPaymentDate">Tanggal Pembayaran</label>
+                <input id="debtPaymentDate" type="date" required>
+            </div>
+            <p class="debt-feedback" id="debtPaymentFeedback" role="alert" aria-live="polite"></p>
+            <div class="modal-actions">
+                <button class="btn-secondary hidden" id="printLatestDebtPayment" type="button" data-installment-receipt-id="">Cetak Struk</button>
+                <button class="btn-secondary" id="cancelDebtPayment" type="button">Batal</button>
+                <button class="btn-primary" id="submitDebtPayment" type="submit">Simpan Cicilan</button>
+            </div>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=20261223-1"></script>
+{% if session.get("masuk") %}
+<form method="post" action="/logout" style="text-align:center;padding:16px"><button class="btn-secondary">Keluar</button></form>
+<script>
+const fetchAsli = window.fetch;
+window.fetch = async (...a) => { const r = await fetchAsli(...a); if (r.status === 401) location.href = "/login"; return r; };
+</script>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Struk</title>
+    {% if struk is defined %}
+    <style>
+        @page {
+            size: {{ lebar_kertas_mm }}mm auto;
+            margin: 2mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 0;
+        }
+
+        body {
+            background: #f3f4f6;
+            color: #111;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            line-height: 1.35;
+            padding: 18px;
+        }
+
+        .receipt {
+            background: #fff;
+            margin: 0 auto;
+            max-width: 420px;
+            padding: 16px;
+        }
+
+        .store-header {
+            border-bottom: 1px dashed #555;
+            padding-bottom: 8px;
+            text-align: center;
+        }
+
+        .store-header h1 {
+            font-size: 17px;
+            line-height: 1.2;
+            margin: 0 0 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .store-header p {
+            margin: 2px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .receipt-title {
+            font-size: 12px;
+            font-weight: 700;
+            margin: 9px 0 5px;
+            text-align: center;
+        }
+
+        .metadata {
+            border-bottom: 1px dashed #888;
+            display: grid;
+            gap: 3px;
+            padding-bottom: 7px;
+        }
+
+        .metadata-row,
+        .total-row {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .metadata-row span:first-child,
+        .total-row span:first-child {
+            flex: 0 0 auto;
+        }
+
+        .metadata-row span:last-child,
+        .total-row strong {
+            overflow-wrap: anywhere;
+            text-align: right;
+        }
+
+        .details-title {
+            font-weight: 700;
+            margin: 7px 0 3px;
+        }
+
+        .items {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        .items td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        .items td:last-child {
+            overflow-wrap: anywhere;
+            text-align: right;
+            width: 38%;
+        }
+
+        .item-name {
+            overflow-wrap: anywhere;
+        }
+
+        .item-description {
+            color: #444;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .totals {
+            border-top: 1px dashed #888;
+            margin-top: 5px;
+            padding-top: 5px;
+        }
+
+        .total-row {
+            padding: 2px 0;
+        }
+
+        .grand-total {
+            border-top: 1px solid #555;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 3px;
+            padding-top: 5px;
+        }
+
+        .status {
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .closing-message {
+            border-top: 1px dashed #888;
+            margin-top: 8px;
+            padding-top: 7px;
+            text-align: center;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .recommendation-message {
+            border-top: 1px dashed #888;
+            margin-top: 8px;
+            padding-top: 7px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .recommendation-message[hidden] {
+            display: none;
+        }
+
+        .page-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: center;
+            margin: 0 auto 12px;
+            max-width: 420px;
+        }
+
+        .recommendation-input {
+            display: grid;
+            gap: 4px;
+        }
+
+        .recommendation-input textarea {
+            font: inherit;
+            min-height: 56px;
+            padding: 6px;
+            resize: vertical;
+            width: 100%;
+        }
+
+        .page-action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .page-actions button {
+            background: #fff;
+            border: 1px solid #555;
+            border-radius: 4px;
+            color: #111;
+            cursor: pointer;
+            font: inherit;
+            padding: 8px 12px;
+        }
+
+        @media print {
+            html,
+            body {
+                background: #fff;
+                height: auto;
+                min-height: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 9px;
+                line-height: 1.25;
+            }
+
+            .page-actions {
+                display: none !important;
+            }
+
+            .receipt {
+                break-inside: avoid;
+                margin: 0;
+                max-width: none;
+                padding: 0;
+                page-break-inside: avoid;
+                width: 100%;
+            }
+
+            .store-header {
+                padding-bottom: 5px;
+            }
+
+            .store-header h1 {
+                font-size: 14px;
+            }
+
+            .receipt-title {
+                margin: 6px 0 4px;
+            }
+
+            .metadata {
+                gap: 2px;
+                padding-bottom: 5px;
+            }
+
+            .details-title {
+                margin-top: 5px;
+            }
+
+            .items td {
+                padding: 2px 0;
+            }
+
+            .item-description {
+                font-size: 8px;
+            }
+
+            .totals {
+                margin-top: 4px;
+                padding-top: 4px;
+            }
+
+            .total-row {
+                padding: 1px 0;
+            }
+
+            .grand-total {
+                font-size: 11px;
+                margin-top: 2px;
+                padding-top: 4px;
+            }
+
+            .closing-message {
+                break-inside: avoid;
+                margin-top: 3px;
+                padding-top: 2px;
+                page-break-inside: avoid;
+            }
+
+            .recommendation-message {
+                break-after: avoid;
+                break-inside: avoid;
+                font-size: 8px;
+                margin-top: 3px;
+                padding-top: 3px;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+    {% else %}
+    <style>
+        body {
+            color: #111;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 24px;
+        }
+    </style>
+    {% endif %}
+</head>
+<body>
+    {% if error_message is defined %}
+    <main>
+        <p>{{ error_message }}</p>
+    </main>
+    {% else %}
+    <div class="page-actions">
+        <label class="recommendation-input" for="recommendationInput">
+            Catatan rekomendasi (opsional)
+            <textarea id="recommendationInput" rows="2" placeholder="Contoh: Ganti oli kembali setelah 2.000 km"></textarea>
+        </label>
+        <nav class="page-action-buttons" aria-label="Aksi struk">
+            <button type="button" onclick="printReceipt()">Cetak Struk</button>
+            <button type="button" onclick="window.close()">Tutup</button>
+        </nav>
+    </div>
+
+    <main class="receipt">
+        <header class="store-header">
+            <h1>{{ struk.toko.nama_toko }}</h1>
+            {% if struk.toko.alamat|trim %}
+            <p>{{ struk.toko.alamat|trim }}</p>
+            {% endif %}
+            {% if struk.toko.telepon|trim %}
+            <p>{{ struk.toko.telepon|trim }}</p>
+            {% endif %}
+        </header>
+
+        <div class="receipt-title">
+            {% if jenis == "cicilan" %}STRUK CICILAN{% else %}STRUK PENJUALAN{% endif %}
+        </div>
+
+        <section class="metadata" aria-label="Informasi struk">
+            <div class="metadata-row">
+                <span>Nomor</span>
+                <span>{{ nomor_struk }}</span>
+            </div>
+            <div class="metadata-row">
+                <span>Tanggal</span>
+                <span>{{ tanggal_struk }}</span>
+            </div>
+            <div class="metadata-row">
+                <span>Pelanggan</span>
+                <span>{{ struk.nama_pelanggan }}</span>
+            </div>
+        </section>
+
+        <section aria-label="Rincian transaksi">
+            <div class="details-title">Rincian</div>
+            {% if jenis == "penjualan" %}
+            <table class="items">
+                <tbody>
+                    {% for item in struk.barang %}
+                    <tr>
+                        <td>
+                            <div class="item-name">{{ item.nama }}</div>
+                            <div class="item-description">
+                                {{ item.qty }} x {{ "Rp {:,.0f}".format(item.harga_satuan).replace(",", ".") }}
+                            </div>
+                        </td>
+                        <td>{{ "Rp {:,.0f}".format(item.subtotal).replace(",", ".") }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% for item in struk.jasa %}
+                    <tr>
+                        <td><div class="item-name">{{ item.nama }}</div></td>
+                        <td>{{ "Rp {:,.0f}".format(item.biaya).replace(",", ".") }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% if not struk.barang and not struk.jasa %}
+                    <tr><td colspan="2">Tidak ada rincian.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+            {% else %}
+            <table class="items">
+                <tbody>
+                    <tr>
+                        <td>Cicilan dibayar</td>
+                        <td>{{ "Rp {:,.0f}".format(struk.jumlah_dibayar).replace(",", ".") }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            {% endif %}
+        </section>
+
+        <section class="totals" aria-label="Total dan status">
+            {% if jenis == "penjualan" %}
+            <div class="total-row grand-total">
+                <span>Total tagihan</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.total_tagihan).replace(",", ".") }}</strong>
+            </div>
+            <div class="total-row">
+                <span>Uang diterima</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.uang_diterima).replace(",", ".") }}</strong>
+            </div>
+            {% if struk.kembalian is defined %}
+            <div class="total-row">
+                <span>Kembalian</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.kembalian).replace(",", ".") }}</strong>
+            </div>
+            {% endif %}
+            {% if struk.sisa_utang is defined %}
+            <div class="total-row">
+                <span>Sisa utang</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.sisa_utang).replace(",", ".") }}</strong>
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="total-row">
+                <span>Total utang</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.total_utang).replace(",", ".") }}</strong>
+            </div>
+            <div class="total-row">
+                <span>Total terbayar</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.total_sudah_dibayar).replace(",", ".") }}</strong>
+            </div>
+            <div class="total-row">
+                <span>Sisa utang</span>
+                <strong>{{ "Rp {:,.0f}".format(struk.sisa_utang).replace(",", ".") }}</strong>
+            </div>
+            {% endif %}
+            <div class="status">Status: {{ struk.status }}</div>
+        </section>
+
+        <section class="recommendation-message" id="recommendationMessage" hidden>
+            <strong>Rekomendasi</strong>
+            <div id="recommendationText"></div>
+        </section>
+
+        {% if struk.toko.pesan_penutup|trim %}
+        <footer class="closing-message">{{ struk.toko.pesan_penutup|trim }}</footer>
+        {% endif %}
+    </main>
+    <script>
+        function printReceipt() {
+            const note = document.getElementById("recommendationInput").value.trim();
+            const message = document.getElementById("recommendationMessage");
+            document.getElementById("recommendationText").textContent = note;
+            message.hidden = !note;
+            window.print();
+        }
+    </script>
+    {% endif %}
+</body>
+</html>
